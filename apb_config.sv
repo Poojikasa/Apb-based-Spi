@@ -1,12 +1,17 @@
-class apb_config extends uvm_object;
+//APB agent configuration class
+class apb_cfg extends uvm_object;
 
+//Factory registration
+`uvm_object_utils(apb_cfg)
 
-	`uvm_object_utils(apb_config)
-
+//setting the config
 	uvm_active_passive_enum is_active = UVM_ACTIVE;
+
+//Declare virtual interface handle
 	virtual apb_if vif;
 
-	function new(string name="apb_config");
+//Function new constructor
+	function new(string name="apb_cfg");
 		super.new(name);
 	endfunction
 endclass
