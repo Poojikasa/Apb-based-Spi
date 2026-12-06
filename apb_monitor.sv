@@ -1,30 +1,43 @@
+//APB monitor class
 class apb_monitor extends uvm_monitor;
 
+//Factory registration
 	`uvm_component_utils(apb_monitor)
-	uvm_analysis_port #(apb_xtn) mon_port;
-	apb_config apb_cfg;
+
+//Uvm analysis port and apb_cfg handle	
+	uvm_analysis_port #(apb_xtn) apb_ap;
+	
+	apb_cfg a_cfg;
+
+//Virtual interface handle
 	virtual apb_if.APB_MON_MP vif;
+
+//Function new constructor
 	function new(string name="apb_monitor", uvm_component parent);
 		super.new(name,parent);
-		mon_port = new("mon_port",this);
+		apb_ap = new("apb_ap",this);
 	endfunction
+
+//Build phase method
 	function void build_phase(uvm_phase phase);
 
-                if(!uvm_config_db #(apb_config)::get(this,"","apb_config",apb_cfg))
-                        `uvm_fatal(get_type_name(),"Error in getting configuration")
+                if(!uvm_config_db #(apb_cfg)::get(this,"","apb_cfg",a_cfg))
+                        `uvm_fatal(get_type_name(),"Check the connections")
 
         endfunction
 
+//Connect phase method
         function void connect_phase(uvm_phase phase);
-                vif = apb_cfg.vif;
+                vif = a_cfg.vif;
         endfunction
 
+//Run phase task
 	task run_phase(uvm_phase phase);
 		forever 
 			collect_data();
 	endtask
 
-
+//Collect data task
 	task collect_data();
 		apb_xtn xtnh;
 		xtnh = apb_xtn::type_id::create("xtnh");
@@ -41,7 +54,10 @@ class apb_monitor extends uvm_monitor;
 			xtnh.PRDATA = vif.apb_mon_cb.PRDATA;
 		xtnh.PREADY = vif.apb_mon_cb.PREADY;
 		xtnh.PSLVERR = vif.apb_mon_cb.PSLVERR;
+	
 		`uvm_info(get_type_name(),$sformatf("Printing from APB monitor %s",xtnh.sprint()),UVM_LOW)
+		apb_ap.write(xtnh);
 	endtask
 endclass
+	
 
