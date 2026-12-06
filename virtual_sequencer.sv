@@ -1,22 +1,26 @@
-class virtual_sequencer extends uvm_sequencer#(uvm_sequence_item);
+//spi virtual sequencer class
+class spi_apb_virtual_sequencer extends uvm_sequencer#(uvm_sequence_item);
 
-	`uvm_component_utils(virtual_sequencer);
+//Factory registration
+	`uvm_component_utils(spi_apb_virtual_sequencer);
 
-	apb_sequencer apb_seqrh[];
-	spi_sequencer spi_seqrh[];
-	env_config m_cfg;
-	function new(string name="virtual_sequencer", uvm_component parent);
+	apb_sequencer a_sqrh[];
+	spi_sequencer s_sqrh[];
+	env_cfg e_cfg;
+
+//Function new constructor
+	function new(string name="spi_apb_virtual_sequencer", uvm_component parent);
 		super.new(name,parent);
 	endfunction
 
-
+//Build phase method
 	function void build_phase(uvm_phase phase);
 
-		if(!uvm_config_db #(env_config)::get(this,"","env_config",m_cfg))
+		if(!uvm_config_db #(env_cfg)::get(this,"","env_cfg",e_cfg))
 			`uvm_fatal(get_type_name(),"Error in getting configuration")
 
-		apb_seqrh = new[m_cfg.no_of_agents];
-		spi_seqrh = new[m_cfg.no_of_agents];
+		a_sqrh = new[e_cfg.no_of_agents];
+		s_sqrh = new[e_cfg.no_of_agents];
 	endfunction
 		
 endclass
