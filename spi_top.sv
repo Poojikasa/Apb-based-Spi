@@ -1,6 +1,6 @@
+//Top module
 module top;
-//	import spi_pkg::* ;
-	import test_pkg::* ;
+	import spi_apb_test_pkg::* ;
 	import uvm_pkg::* ;
 	bit clock;
 
@@ -9,19 +9,20 @@ module top;
 		forever #5 clock = ~clock;
 	end
 
-	spi_if spi_if1(clock);
-	apb_if apb_if1(clock);
+//virtual if handle
+	spi_if s_vif(clock);
+	apb_if a_vif(clock);
 
-	spi_top_module dut ( .PCLK(clock), .PRESET_n(apb_if1.PRESET_n), .PWRITE_i(apb_if1.PWRITE), .PSEL_i(apb_if1.PSEL), .PENABLE_i(apb_if1.PENABLE), .miso_i(spi_if1.MISO), .PADDR_i(apb_if1.PADDR), .PWDATA_i(apb_if1.PWDATA), .ss_o(spi_if1.SS_n), .sclk_o(spi_if1.SCLK), .PREADY_o(apb_if1.PREADY),
-		.PSLVERR_o(apb_if1.PSLVERR), .mosi_o(spi_if1.MOSI), .spi_interrupt_request_o(spi_if1.spi_int_req), .PRDATA_o(apb_if1.PRDATA));
-
+//DUT instantiati
+spi_top_module dut ( .PCLK(clock), .PRESET_n(a_vif.PRESET_n), .PWRITE_i(a_vif.PWRITE), .PSEL_i(a_vif.PSEL), .PENABLE_i(a_vif.PENABLE), .miso_i(s_vif.miso), .PADDR_i(a_vif.PADDR), .PWDATA_i(a_vif.PWDATA), .ss_o(s_vif.ss), .sclk_o(s_vif.sclk), .PREADY_o(a_vif.PREADY),
+		.PSLVERR_o(a_vif.PSLVERR), .mosi_o(s_vif.mosi), .spi_interrupt_request_o(s_vif.spi_interrupt_request), .PRDATA_o(a_vif.PRDATA));
 
 	initial begin
 		`ifdef VCS
 		$fsdbDumpvars(0, top);
 		`endif
-		uvm_config_db #(virtual spi_if)::set(null,"*","spi_if",spi_if1);
-		uvm_config_db #(virtual apb_if)::set(null,"*","apb_if",apb_if1);
+		uvm_config_db #(virtual spi_if)::set(null,"*","spi_if",s_vif);
+		uvm_config_db #(virtual apb_if)::set(null,"*","apb_if",a_vif);
 		run_test();
-	end
+		end
 endmodule
