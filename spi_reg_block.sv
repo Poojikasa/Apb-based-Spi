@@ -1,7 +1,11 @@
-class spi_reg_block extends uvm_reg_block;
+//spi reg block class
+class spi_apb_reg_block extends uvm_reg_block;
 
-	`uvm_object_utils(spi_reg_block)
 
+//Factory registration
+	`uvm_object_utils(spi_apb_reg_block)
+
+//Properties
 	uvm_reg_map spi_reg_map;
 
 	rand spi_cr1 cr1;
@@ -10,10 +14,12 @@ class spi_reg_block extends uvm_reg_block;
 	rand spi_dr dr;
 	rand spi_sr sr;
 
-	function new(string name="spi_reg_block");
+//Function new constructor
+	function new(string name="spi_apb_reg_block");
 		super.new(name,build_coverage(UVM_CVR_ALL));
 	endfunction
 
+//Build function
 	function void build();
 		cr1 = spi_cr1::type_id::create("cr1");
 		cr2 = spi_cr2::type_id::create("cr2");
@@ -33,7 +39,6 @@ class spi_reg_block extends uvm_reg_block;
 		br.build();
 		sr.build();
 
-
 		add_hdl_path("top.dut", "RTL");
 
 		cr1.add_hdl_path_slice("M1.SPI_CR_1",0,8);
@@ -51,6 +56,4 @@ class spi_reg_block extends uvm_reg_block;
 		spi_reg_map.add_reg(dr,8'h5,"RW");
 		lock_model();	
 	endfunction
-
-
 endclass
