@@ -1,4 +1,7 @@
+//apb transaction class
 class apb_xtn extends uvm_sequence_item;
+
+//Factory registration
 	`uvm_object_utils(apb_xtn)
 
 	//properties
@@ -25,10 +28,12 @@ class apb_xtn extends uvm_sequence_item;
 	extern function void post_randomize();
 endclass
 
+//Function new constructor
 function apb_xtn::new(string name="apb_xtn");
 	super.new(name);
 endfunction
 
+//do print method
 function void apb_xtn::do_print(uvm_printer printer);
 	super.do_print(printer);
 	printer.print_field("PWRITE",this.PWRITE,1,UVM_DEC);
@@ -41,6 +46,7 @@ function void apb_xtn::do_print(uvm_printer printer);
 	printer.print_field("PSLVERR",this.PSLVERR,1,UVM_DEC);
 endfunction
 
+//Post randomize method
 function void apb_xtn::post_randomize();
 	bit [7:0] cntr1_reg_mask=8'b1111_1111;
 	bit [7:0] cntr2_reg_mask=8'b0001_1011;
@@ -59,3 +65,5 @@ function void apb_xtn::post_randomize();
 		endcase
 	end
 endfunction
+
+
